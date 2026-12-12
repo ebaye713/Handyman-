@@ -1,0 +1,8 @@
+{
+  "name": "Handyman Manchester",
+  "description": "Reliable, tidy home repairs, joinery, painting, and property maintenance across Manchester, United Kingdom.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,161 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #FBFAF7;
+  --bg-surface: #F3EEE6;
+  --bg-elevated: #FFFFFF;
+  --bg-obsidian: #0B121E;
+  --bg-header-frost: rgba(251, 250, 247, 0.9);
+  --text-primary: #0F1B2D;
+  --text-body: #3B4656;
+  --text-muted: #5C6778;
+  --accent-brass: #B98A4B;
+  --accent-brass-text: #8B6027;
+  --accent-navy: #0F1B2D;
+  --border-soft: #E2DCD1;
+  --shadow-subtle: 0 12px 32px -14px rgba(15, 27, 45, 0.1);
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.dark {
+  --bg-canvas: #0F1B2D;
+  --bg-surface: #152338;
+  --bg-elevated: #192A44;
+  --bg-obsidian: #080E17;
+  --bg-header-frost: rgba(15, 27, 45, 0.9);
+  --text-primary: #FBFAF7;
+  --text-body: #D6D0C5;
+  --text-muted: #A9A295;
+  --accent-brass: #B98A4B;
+  --accent-brass-text: #D4A96A;
+  --accent-navy: #FBFAF7;
+  --border-soft: rgba(226, 220, 209, 0.15);
+  --shadow-subtle: 0 16px 40px -14px rgba(0, 0, 0, 0.45);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--text-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-body);
+  margin: 0;
+  overflow-x: clip;
+  line-height: 1.65;
+  font-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+}
+
+/* Condensed architectural display type matching studio reference */
+.font-editorial {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+.font-monument {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+  line-height: 0.86;
+}
+
+.text-display-hero {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5vw, 4.4rem);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.text-display-section {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 3.6vw, 3.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+/* Smooth Ken Burns subtle drift on hero photography */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.075) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Masked hero line slide-up */
+@keyframes heroLineReveal {
+  0% {
+    transform: translate3d(0, 108%, 0);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+.hero-line-reveal {
+  animation: heroLineReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Clip-path image wipe reveal */
+.reveal-clip-init {
+  clip-path: inset(0 0 12% 0 round 14px);
+  opacity: 0;
+  transform: scale(1.05);
+  transition:
+    clip-path 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.65s ease-out;
+}
+
+.reveal-clip-visible {
+  clip-path: inset(0 0 0 0 round 14px);
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Hide scrollbars cleanly for mobile horizontal gallery snap strip */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-ken-burns,
+  .hero-line-reveal {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .reveal-clip-init,
+  .reveal-clip-visible {
+    clip-path: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+}
