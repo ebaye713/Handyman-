@@ -1,17 +1,55 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { ContactBar } from './components/ContactBar';
-import { Faq } from './components/Faq';
-import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
-import { HowItWorks } from './components/HowItWorks';
-import { ProjectGallery } from './components/ProjectGallery';
-import { QuoteForm } from './components/QuoteForm';
-import { ServiceArea } from './components/ServiceArea';
-import { ServicesSection } from './components/ServicesSection';
-import { Testimonials } from './components/Testimonials';
-import { WhyChooseUs } from './components/WhyChooseUs';
 import { SERVICES } from './config/siteConfig';
+
+// Defer heavy below-the-fold sections (including Google Maps SDK) so initial boot is near-instant.
+const ServicesSection = lazy(() =>
+  import('./components/ServicesSection').then((m) => ({
+    default: m.ServicesSection,
+  }))
+);
+const WhyChooseUs = lazy(() =>
+  import('./components/WhyChooseUs').then((m) => ({
+    default: m.WhyChooseUs,
+  }))
+);
+const HowItWorks = lazy(() =>
+  import('./components/HowItWorks').then((m) => ({
+    default: m.HowItWorks,
+  }))
+);
+const ProjectGallery = lazy(() =>
+  import('./components/ProjectGallery').then((m) => ({
+    default: m.ProjectGallery,
+  }))
+);
+const Testimonials = lazy(() =>
+  import('./components/Testimonials').then((m) => ({
+    default: m.Testimonials,
+  }))
+);
+const ServiceArea = lazy(() =>
+  import('./components/ServiceArea').then((m) => ({
+    default: m.ServiceArea,
+  }))
+);
+const QuoteForm = lazy(() =>
+  import('./components/QuoteForm').then((m) => ({
+    default: m.QuoteForm,
+  }))
+);
+const Faq = lazy(() =>
+  import('./components/Faq').then((m) => ({
+    default: m.Faq,
+  }))
+);
+const Footer = lazy(() =>
+  import('./components/Footer').then((m) => ({
+    default: m.Footer,
+  }))
+);
 
 export default function App() {
   const [selectedService, setSelectedService] = useState<string>(SERVICES[0].title);
@@ -74,17 +112,19 @@ export default function App() {
 
       <main id="main-content">
         <Hero isDark={isDark} onToggleTheme={() => setIsDark((d) => !d)} />
-        <ServicesSection onSelectService={setSelectedService} />
-        <WhyChooseUs />
-        <HowItWorks />
-        <ProjectGallery />
-        <Testimonials />
-        <ServiceArea onSelectArea={setSelectedArea} />
-        <QuoteForm selectedService={selectedService} selectedArea={selectedArea} />
-        <Faq />
+        <Suspense fallback={<div className="min-h-[320px] bg-[var(--bg-canvas)]" />}>
+          <ServicesSection onSelectService={setSelectedService} />
+          <WhyChooseUs />
+          <HowItWorks />
+          <ProjectGallery />
+          <Testimonials />
+          <ServiceArea onSelectArea={setSelectedArea} />
+          <QuoteForm selectedService={selectedService} selectedArea={selectedArea} />
+          <Faq />
+          <Footer isDark={isDark} onToggleTheme={() => setIsDark((d) => !d)} />
+        </Suspense>
       </main>
 
-      <Footer isDark={isDark} onToggleTheme={() => setIsDark((d) => !d)} />
       <ContactBar />
     </div>
   );

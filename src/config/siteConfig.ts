@@ -43,12 +43,49 @@ export const NAV_LINKS = [
 
 // PLACEHOLDER: replace with your own interior working photograph and matching foreground mask.
 export const HERO_MEDIA = {
-  backgroundSrc: '/src/assets/images/hero_working_interior_1797078679767.jpg',
+  backgroundSrc: '/src/assets/images/hero_working_interior.webp',
+  backgroundFallbackSrc: '/src/assets/images/hero_working_interior_1797078679767.jpg',
   backgroundAlt:
     'Craftsmen working inside a dark charcoal Manchester workshop, adjusting brass cabinet hinges and hand-planing oak at a joiner bench',
   foregroundSrc: '/src/assets/images/hero_working_foreground.webp',
   foregroundFallbackSrc: '/src/assets/images/hero_working_foreground.png',
 };
+
+// PLACEHOLDER: replace with your own real craft detail photos.
+export const HERO_CRAFT_TILES = [
+  {
+    title: 'Joinery & Shelves',
+    headline: 'Measured shelves & neat alcove joinery.',
+    description:
+      'Level oak shelving, heavy mirror brackets, and clean timber work fitted square across Manchester homes.',
+    src: '/src/assets/images/hero_tile_joinery.webp',
+    alt: 'Brass spirit level and hand saw resting on newly fitted solid oak floating shelves',
+  },
+  {
+    title: 'Doors & Painting',
+    headline: 'Crisp doors, latches & tidy paintwork.',
+    description:
+      'Sticking doors planed cleanly, brass ironmongery aligned, and woodwork finished with spotless edges.',
+    src: '/src/assets/images/hero_tile_doors.webp',
+    alt: 'Freshly painted slate-navy panelled interior door with brushed brass handle',
+  },
+  {
+    title: 'Tiling & Sealing',
+    headline: 'Sharp tiling, grouting & clean silicone.',
+    description:
+      'Bathroom splashbacks, minor tap swaps, and fresh mould-free perimeter seals applied with care.',
+    src: '/src/assets/images/hero_tile_tiling.webp',
+    alt: 'Minimalist tiled bathroom wall with brushed brass tap and clean silicone seal',
+  },
+  {
+    title: 'Garden & Fencing',
+    headline: 'Tidy fencing, gates & outdoor repairs.',
+    description:
+      'Boundary slats, sturdy timber gate latches, and practical exterior maintenance built to last.',
+    src: '/src/assets/images/hero_tile_fencing.webp',
+    alt: 'Horizontal cedar slatted garden fencing and sandstone paving in a Manchester garden',
+  },
+] as const;
 
 // PLACEHOLDER: replace with a real workshop or detail photograph.
 export const WHY_US_IMAGE = {

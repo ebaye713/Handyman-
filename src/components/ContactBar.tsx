@@ -1,15 +1,39 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { MessageCircle, Phone, FileText } from 'lucide-react';
 import { BUSINESS } from '../config/siteConfig';
 
 /**
  * Persistent mobile bottom action bar (Call, WhatsApp, Get a quote).
- * Kept slim (~56px) so total sticky UI stays comfortably under 15% of viewport height.
+ * Hidden while on the initial mobile homepage landing screen (`y < 360px`)
+ * so the landing viewport stays uncluttered, then reveals cleanly on scroll.
  */
 export const ContactBar: React.FC = () => {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    let rafId = 0;
+    const update = () => {
+      setVisible(window.scrollY > 360);
+      rafId = 0;
+    };
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
   return (
     <div
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--border-soft)] bg-[var(--bg-header-frost)] px-3 py-2 backdrop-blur-md md:hidden"
+      className={`fixed inset-x-0 bottom-0 z-30 border-t border-[var(--border-soft)] bg-[var(--bg-header-frost)] px-3 py-2 backdrop-blur-md transition-all duration-300 md:hidden ${
+        visible
+          ? 'translate-y-0 opacity-100 pointer-events-auto'
+          : 'translate-y-full opacity-0 pointer-events-none'
+      }`}
       role="region"
       aria-label="Quick contact actions"
     >

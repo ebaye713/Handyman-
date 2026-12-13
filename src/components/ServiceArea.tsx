@@ -233,10 +233,31 @@ const ManchesterMapInner: React.FC<ManchesterMapInnerProps> = ({
 
 // PLACEHOLDER: Update `PLACEHOLDER_SERVICE_AREAS` in `src/config/siteConfig.ts` to reflect exact coverage.
 export const ServiceArea: React.FC<ServiceAreaProps> = ({ onSelectArea }) => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [mapVisible, setMapVisible] = useState(false);
   const [selectedQuery, setSelectedQuery] = useState<string>(
     'Manchester, United Kingdom'
   );
   const [searchInput, setSearchInput] = useState('');
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setMapVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setMapVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '450px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -247,6 +268,7 @@ export const ServiceArea: React.FC<ServiceAreaProps> = ({ onSelectArea }) => {
   return (
     <section
       id="areas"
+      ref={sectionRef}
       className="scroll-mt-20 border-b border-[var(--border-soft)] bg-[var(--bg-surface)] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
@@ -328,20 +350,35 @@ export const ServiceArea: React.FC<ServiceAreaProps> = ({ onSelectArea }) => {
             </div>
           </div>
 
-          {/* Right column: Live Interactive Google Map */}
+          {/* Right column: Live Interactive Google Map (deferred until scrolled near viewport) */}
           <div className="lg:col-span-7">
             {MAPS_API_KEY ? (
-              <APIProvider
-                apiKey={MAPS_API_KEY}
-                language="en"
-                region="GB"
-                libraries={['places', 'marker']}
-              >
-                <ManchesterMapInner
-                  activeAreaQuery={selectedQuery}
-                  onSelectArea={onSelectArea}
-                />
-              </APIProvider>
+              mapVisible ? (
+                <APIProvider
+                  apiKey={MAPS_API_KEY}
+                  language="en"
+                  region="GB"
+                  libraries={['places', 'marker']}
+                >
+                  <ManchesterMapInner
+                    activeAreaQuery={selectedQuery}
+                    onSelectArea={onSelectArea}
+                  />
+                </APIProvider>
+              ) : (
+                <div className="flex h-[400px] w-full flex-col items-center justify-center rounded-[16px] border border-[var(--border-soft)] bg-[var(--bg-elevated)] p-6 text-center sm:h-[460px]">
+                  <MapPin
+                    className="h-6 w-6 text-[var(--accent-brass)]"
+                    aria-hidden="true"
+                  />
+                  <p className="mt-3 font-editorial text-xl text-[var(--text-primary)]">
+                    {BUSINESS.location}
+                  </p>
+                  <p className="mt-1 text-sm text-[var(--text-muted)]">
+                    Preparing interactive Manchester coverage map...
+                  </p>
+                </div>
+              )
             ) : (
               <div className="flex h-[400px] w-full flex-col items-center justify-center rounded-[16px] border border-[var(--border-soft)] bg-[var(--bg-elevated)] p-6 text-center sm:h-[460px]">
                 <MapPin
